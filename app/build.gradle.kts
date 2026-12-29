@@ -30,12 +30,16 @@ android {
         // (the status screen says so, from HealthConnectClient.getSdkStatus).
         minSdk = 31
         targetSdk = 35
-        versionCode = 1
+        // Bump both for every release; the release workflow tags v<versionName>.
+        versionCode = 2
         // CI appends the commit, so the status screen shows which build is
         // installed. Only what a commit is made of gets into the generated code.
         fun buildEnv(name: String) = System.getenv(name).orEmpty().filter { it.isLetterOrDigit() || it in "-._+" }
         val buildSha = buildEnv("HEALTH_DEVICES_BUILD_SHA")
-        versionName = "0.1" + (buildSha.take(7).takeIf { it.isNotEmpty() }?.let { "+$it" } ?: "")
+        // A release build (HEALTH_DEVICES_RELEASE set) carries the plain version;
+        // every other build appends the commit.
+        val release = System.getenv("HEALTH_DEVICES_RELEASE").orEmpty().isNotEmpty()
+        versionName = "1.0" + (buildSha.take(7).takeIf { it.isNotEmpty() && !release }?.let { "+$it" } ?: "")
         buildConfigField("String", "BUILD_SHA", "\"$buildSha\"")
         buildConfigField("String", "BUILD_TAG", "\"${buildEnv("HEALTH_DEVICES_BUILD_TAG")}\"")
 

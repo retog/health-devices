@@ -17,6 +17,10 @@ class each (see [Adding another profile](#adding-another-profile)).
 - **Nothing leaves the phone.** The app has no network permission.
 - Repository: `retog/health-devices`. Package: `com.farewellutopia.healthdevices`.
 
+**Download:** [health-devices.apk](https://github.com/retog/health-devices/releases/latest/download/health-devices.apk),
+the latest release (1.0). Install it on the phone (allow installing from your
+browser or file manager when Android asks). See [Releases](#releases).
+
 ---
 
 ## How it works, in one paragraph
@@ -140,6 +144,17 @@ CI (`.github/workflows/ci.yml`) assembles the debug APK and runs the unit
 tests on every pull request and push to `main`; the APK is attached to the
 run. It is signed with the runner's debug key, so to install it over a
 nightly build (or an earlier branch APK) uninstall that build first.
+
+## Releases
+
+A release is made by raising `versionName` (and `versionCode`) in
+`app/build.gradle.kts` and merging that into `main`:
+`.github/workflows/release.yml` then builds the APK, tags it `v<versionName>`
+and publishes it as the latest release, under the fixed name
+`health-devices.apk`, so the download link above always fetches the newest
+release. A version whose tag exists already is not built again. Releases are
+signed with the nightly key (below), so a release and a nightly build install
+over one another.
 
 ## Nightly builds
 
